@@ -1,0 +1,23 @@
+   [HttpGet]
+   public IActionResult AddBookCopy(int bookId)
+   {
+       return PartialView(new AddBookCopyViewModel { BookId = bookId });
+   }
+
+   [HttpPost]
+   public async Task<IActionResult> AddBookCopy(AddBookCopyViewModel model)
+   {
+       if (ModelState.IsValid)
+       {
+           var bookCopy = new BookCopy
+           {
+               CoverImageUrl = model.CoverImageUrl,
+               Condition = model.Condition,
+               Source = model.Source
+           };
+           await _bookService.AddBookCopyAsync(model.BookId, bookCopy);
+           return Ok();
+       }
+       return BadRequest(ModelState);
+   }
+   
